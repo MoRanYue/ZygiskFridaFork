@@ -44,7 +44,7 @@ Example config
 The config contains an array of targets. A target contains the configuration for one application
 you want to inject with frida.
 
-In case things are not working as expected, check `adb logcat -s ZygiskFrida` to see if an error is logged.
+In case things are not working as expected, check `adb logcat -s ZygiskFridaFork` to see if an error is logged.
 
 ## Target configuration.
 

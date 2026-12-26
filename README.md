@@ -1,4 +1,4 @@
-# ZygiskFrida
+# ZygiskFridaFork
 
 > [Frida](https://frida.re) is a dynamic instrumentation toolkit for developers, reverse-engineers, and security researchers
 
@@ -7,7 +7,8 @@
 
 ## Introduction
 
-[ZygiskFrida](README.md) is a zygisk module allowing you to inject frida gadget in Android applications in a
+[ZygiskFridaFork](README.md) is a fork of [ZygiskFrida](https://github.com/lico-n/ZygiskFrida) and a zygisk module
+allowing you to inject frida gadget in Android applications in a
 more stealthy way.
 
 - The gadget is not embedded into the APK itself. So APK Integrity/Signature checks will still pass.
@@ -22,8 +23,8 @@ more stealthy way.
 - Zygisk available and enabled
 
 ### Quick start
-- Download the latest release from the [Release Page](https://github.com/lico-n/ZygiskFrida/releases)\
-- Transfer the ZygiskFrida zip file to your device and install it via Magisk.
+- Download the latest release from the [Release Page](https://github.com/MoRanYue/ZygiskFridaFork/releases)\
+- Transfer the ZygiskFridaFork zip file to your device and install it via Magisk.
 - Reboot after install
 - Create the config file and adjust the package name to your target app (replace `your.target.application` in the commands)
 ```shell
@@ -59,5 +60,6 @@ You can also build and install the module to your device directly with `./gradle
 
 ## Credits
 
+- Original project: https://github.com/lico-n/ZygiskFrida
 - Inspired by https://github.com/Perfare/Zygisk-Il2CppDumper
 - https://github.com/hexhacking/xDL

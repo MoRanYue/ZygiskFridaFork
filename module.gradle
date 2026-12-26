@@ -1,7 +1,7 @@
 ext {
     // Magisk Module
-    magiskModuleId = "zygiskfrida"
-    moduleName = "ZygiskFrida"
+    magiskModuleId = "zygiskfridafork"
+    moduleName = "ZygiskFridaFork"
     moduleAuthor = "lico-n"
     moduleDescription = "Injects frida gadget via zygisk."
     moduleVersion = "v1.9.0"

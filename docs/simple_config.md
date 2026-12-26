@@ -28,7 +28,7 @@ adb shell 'su -c "echo com.example.package,20000 > /data/local/tmp/re.zyg.fri/ta
 ```
 would inject the gadget after a delay of 20 seconds.
 
-You get a 10 seconds countdown to injection in the ZygiskFrida logs `adb logcat -S ZygiskFrida`.
+You get a 10 seconds countdown to injection in the ZygiskFridaFork logs `adb logcat -S ZygiskFridaFork`.
 This can help if you want to time the injection with app interactions.
 
 **Gadget version and config**
