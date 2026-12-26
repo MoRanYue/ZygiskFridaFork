@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/KernelSU-Modules/tools/main/schemas/module.schema.json
+# KernelSU Modules metadata for this module.
+schemaVersion: 1
+id: zygiskfridafork
+name: ZygiskFridaFork
+summary: Injects Frida Gadget into Android app processes through Zygisk.
+description: README.md
+license: MIT
+homepage: https://github.com/MoRanYue/ZygiskFridaFork
+support: https://github.com/MoRanYue/ZygiskFridaFork/issues
+tags: [frida, zygisk, instrumentation, reverse-engineering]
+
+authors:
+  - name: lico-n
+    url: https://github.com/lico-n
+  - name: MoRanYue
+    url: https://github.com/MoRanYue
+
+compatibility:
+  androidMinApi: 23
+  architectures: [arm64-v8a, armeabi-v7a, x86_64, x86]
