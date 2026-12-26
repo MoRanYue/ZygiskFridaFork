@@ -15,9 +15,6 @@ more stealthy way.
 - Control about the injection time of the gadget.
 - Allows you to load multiple arbitrary libraries into the process.
 
-This repo also provides a [Riru](https://github.com/RikkaApps/Riru) flavor in case you are still
-using riru with an older magisk version rather than zygisk.
-
 ## How to use the module
 
 ### Prerequisites
@@ -26,7 +23,6 @@ using riru with an older magisk version rather than zygisk.
 
 ### Quick start
 - Download the latest release from the [Release Page](https://github.com/lico-n/ZygiskFrida/releases)\
-  If you are using riru instead of zygisk choose the riru-release. Otherwise choose the normal version.
 - Transfer the ZygiskFrida zip file to your device and install it via Magisk.
 - Reboot after install
 - Create the config file and adjust the package name to your target app (replace `your.target.application` in the commands)
