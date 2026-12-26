@@ -4,8 +4,8 @@ ext {
     moduleName = "ZygiskFridaFork"
     moduleAuthor = "lico-n, MoRanYue"
     moduleDescription = "Injects frida gadget via zygisk."
-    moduleVersion = "v1.9.0"
-    moduleVersionCode = 12
+    moduleVersion = "0.1.0"
+    moduleVersionCode = 1
 
     // Frida
     fridaVersion = "17.32.3"
