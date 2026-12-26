@@ -95,6 +95,13 @@ androidComponents {
 
             def templatePath = "$rootDir/template/magisk_module"
 
+            inputs.property("magiskModuleId", magiskModuleId)
+            inputs.property("moduleName", moduleName)
+            inputs.property("moduleVersion", moduleVersion)
+            inputs.property("moduleVersionCode", moduleVersionCode)
+            inputs.property("moduleAuthor", moduleAuthor)
+            inputs.property("moduleDescription", moduleDescription)
+
             into magiskDir
             from(rootDir) {
                 include 'config.json.example'
