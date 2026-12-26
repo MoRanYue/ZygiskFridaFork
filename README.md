@@ -60,6 +60,7 @@ You can also build and install the module to your device directly with `./gradle
 
 ## Credits
 
+- Fork maintained by [MoRanYue](https://github.com/MoRanYue)
 - Original project: https://github.com/lico-n/ZygiskFrida
 - Inspired by https://github.com/Perfare/Zygisk-Il2CppDumper
 - https://github.com/hexhacking/xDL
