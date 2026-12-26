@@ -2,7 +2,7 @@
 
 > [Frida](https://frida.re) is a dynamic instrumentation toolkit for developers, reverse-engineers, and security researchers
 
-> [Zygisk](https://github.com/topjohnwu/Magisk) part of Magisk allows you to run code in every Android application's Process.
+> [Zygisk](https://github.com/topjohnwu/Magisk) is Magisk's mechanism for running code in Android application processes. Compatible Zygisk implementations can also provide this capability on other root solutions such as KernelSU.
 
 
 ## Introduction
@@ -19,12 +19,16 @@ more stealthy way.
 ## How to use the module
 
 ### Prerequisites
-- Rooted device/emulator
-- Zygisk available and enabled
+- Rooted device or emulator
+- A Zygisk implementation enabled for your root solution:
+  - On Magisk, enable the built-in Zygisk.
+  - On KernelSU, install and enable a Zygisk implementation that supports Zygisk API v5. KernelSU does not provide Zygisk by itself.
 
 ### Quick start
-- Download the latest release from the [Release Page](https://github.com/MoRanYue/ZygiskFridaFork/releases)\
-- Transfer the ZygiskFridaFork zip file to your device and install it via Magisk.
+- Download the latest Zygisk module ZIP from the [Release Page](https://github.com/MoRanYue/ZygiskFridaFork/releases).
+- Transfer the ZIP to your device and install it with your root manager:
+  - **Magisk:** install the ZIP as a Magisk module.
+  - **KernelSU:** after enabling a compatible Zygisk implementation, install the ZIP as a KernelSU module.
 - Reboot after install
 - Create the config file and adjust the package name to your target app (replace `your.target.application` in the commands)
 ```shell
