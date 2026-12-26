@@ -1,3 +1,5 @@
+import com.android.build.api.artifact.SingleArtifact
+
 import org.apache.tools.ant.filters.FixCrLfFilter
 import org.apache.tools.ant.filters.ReplaceTokens
 
@@ -6,19 +8,18 @@ import java.nio.file.Files
 import java.security.MessageDigest
 
 plugins {
-    id "de.undercouch.download" version "5.4.0"
+    id "de.undercouch.download" version "5.7.0"
 }
 
 apply plugin: 'com.android.library'
 apply from: file(rootProject.file('module.gradle'))
 
 dependencies {
-    implementation 'dev.rikka.ndk.thirdparty:cxx:1.2.0'
     implementation("dev.rikka.ndk:riru:26.0.0")
     implementation("io.github.vvb2060.ndk:dobby:1.2")
 }
 
-task downloadFrida(type: Download) {
+tasks.register("downloadFrida", Download) {
     def downloadArchs = ["arm", "arm64", "x86_64", "x86"]
     def magiskArchs = ["arm", "arm64", "x64", "x86"]
 
@@ -44,14 +45,14 @@ task downloadFrida(type: Download) {
 
 android {
     namespace = "zygisk.frida"
-    compileSdkVersion rootProject.ext.targetSdkVersion
-    ndkVersion '25.2.9519653'
+    compileSdk rootProject.ext.compileSdkVersion
+    ndkVersion = '28.2.13676358'
 
     flavorDimensions += "api"
 
     defaultConfig {
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
+        minSdk = rootProject.ext.minSdkVersion
+        targetSdk = rootProject.ext.targetSdkVersion
 
         externalNativeBuild {
             ndkBuild {
@@ -60,10 +61,9 @@ android {
                 arguments += "RIRU_API_VERSION=$moduleMaxRiruApiVersion"
             }
         }
-
     }
     buildFeatures {
-        prefab true
+        prefab = true
     }
 
     externalNativeBuild {
@@ -91,21 +91,22 @@ android {
     }
 }
 
-afterEvaluate {
-    android.libraryVariants.forEach { variant ->
+def adb = androidComponents.sdkComponents.adb
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
         def variantCapped = variant.name.capitalize()
         def variantLowered = variant.name.toLowerCase()
-        def buildTypeCapped = variant.buildType.name.capitalize()
-        def buildTypeLowered = variant.buildType.name.toLowerCase()
-        def flavorCapped = variant.flavorName.capitalize()
+        def buildTypeLowered = variant.buildType.toLowerCase()
         def flavorLowered = variant.flavorName.toLowerCase()
+        def mergedNativeLibs = variant.artifacts.get(SingleArtifact.MERGED_NATIVE_LIBS.INSTANCE)
 
         def zipName = "${moduleName}-${moduleVersion}-${flavorLowered}-${buildTypeLowered}.zip"
-        def magiskDir = file("${outDir}/magisk_module_${flavorLowered}_${buildTypeLowered}")
+        def magiskDir = file("${rootProject.ext.outDir}/magisk_module_${flavorLowered}_${buildTypeLowered}")
 
-        task("prepareMagiskFiles${variantCapped}", type: Sync) {
-            dependsOn("assemble$variantCapped")
-            dependsOn downloadFrida
+        tasks.register("prepareMagiskFiles${variantCapped}", Sync) {
+            dependsOn("assemble${variantCapped}")
+            dependsOn("downloadFrida")
 
             def templatePath = "$rootDir/template/magisk_module"
 
@@ -141,9 +142,7 @@ afterEvaluate {
                 filter(ReplaceTokens.class, tokens: tokens)
                 filter(FixCrLfFilter.class, eol: FixCrLfFilter.CrLf.newInstance("lf"))
             }
-            from("$buildDir/intermediates/stripped_native_libs/$variantCapped/out/lib") {
-                into 'lib'
-            }
+            from(mergedNativeLibs)
             from("$rootDir/gadget") {
                 exclude '.gitkeep'
                 into 'gadget'
@@ -182,30 +181,38 @@ afterEvaluate {
             }
         }
 
-        task("zip${variantCapped}", type: Zip) {
+        tasks.register("zip${variantCapped}", Zip) {
             dependsOn("prepareMagiskFiles${variantCapped}")
             from magiskDir
             archiveFileName.set(zipName)
-            destinationDirectory.set(outDir)
+            destinationDirectory.set(rootProject.ext.outDir)
         }
 
-        task("push${variantCapped}", type: Exec) {
+        tasks.register("push${variantCapped}", Exec) {
             dependsOn("zip${variantCapped}")
-            workingDir outDir
-            commandLine android.adbExecutable, "push", zipName, "/data/local/tmp/"
+            workingDir rootProject.ext.outDir
+            doFirst {
+                commandLine adb.get().asFile, "push", zipName, "/data/local/tmp/"
+            }
         }
 
-        task("flash${variantCapped}", type: Exec) {
+        tasks.register("flash${variantCapped}", Exec) {
             dependsOn("push${variantCapped}")
-            commandLine android.adbExecutable, "shell", "su", "-c",
-                    "magisk --install-module /data/local/tmp/${zipName}"
+            doFirst {
+                commandLine adb.get().asFile, "shell", "su", "-c",
+                        "magisk --install-module /data/local/tmp/${zipName}"
+            }
         }
 
-        task("flashAndReboot${variantCapped}", type: Exec) {
+        tasks.register("flashAndReboot${variantCapped}", Exec) {
             dependsOn("flash${variantCapped}")
-            commandLine android.adbExecutable, "shell", "reboot"
+            doFirst {
+                commandLine adb.get().asFile, "shell", "reboot"
+            }
         }
 
-        variant.assembleProvider.get().finalizedBy("zip${variantCapped}")
+        tasks.matching { it.name == "assemble${variantCapped}" }.configureEach {
+            finalizedBy("zip${variantCapped}")
+        }
     }
 }

@@ -50,6 +50,7 @@ Please take a look at the [configuration guide](docs/advanced_config.md) for thi
 
 ## How to build
 
+- Requirements: JDK 17 or newer and the Android SDK with NDK `28.2.13676358` installed
 - Checkout the project
 - Run `./gradlew :module:assembleRelease`
 - The build magisk module should then be in the `out` directory.
@@ -64,4 +65,3 @@ You can also build and install the module to your device directly with `./gradle
 
 - Inspired by https://github.com/Perfare/Zygisk-Il2CppDumper
 - https://github.com/hexhacking/xDL
-
