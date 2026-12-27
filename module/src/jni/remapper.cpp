@@ -4,6 +4,7 @@
 #include <sys/mman.h>
 
 #include <cinttypes>
+#include <cstdio>
 #include <cstdint>
 #include <string>
 #include <vector>
